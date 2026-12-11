@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>圣诞派对 12.19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive, storybook, a little theatrical
+   IDEA: a hand-drawn stage whose gold curtains open on a Christmas party
+   PICTURE: gold line curtains, burgundy bows, hanging baubles, four doodled party scenes
+   COLOUR/TYPE: cream paper, curtain gold, burgundy, navy, pink, pine; Gaegu + ZCOOL KuaiLe + Noto Sans SC
+   LAYOUT: landscape stage on desktop, portrait stage on phone; tap to open */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#fbf8f2;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;cursor:pointer}
+svg{display:block;width:100%;height:100%}
+.ui{position:fixed;z-index:5;min-width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(138,42,69,.4);background:rgba(246,239,227,.85);color:#8a2a45;font:500 15px 'Noto Sans SC',sans-serif;cursor:pointer;padding:0 16px}
+.ui:focus-visible{outline:2px solid #8a2a45;outline-offset:2px}
+#music{top:max(12px,env(safe-area-inset-top));right:12px;width:44px;padding:0;font-size:18px}
+#music.on{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#replay,#menuBtn{left:50%;bottom:max(14px,env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity 1s}
+#replay{transform:translateX(calc(-100% - 6px))}
+#menuBtn{transform:translateX(6px)}
+#replay.on,#menuBtn.on{opacity:1;pointer-events:auto}
+#menu{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(251,248,242,.94);opacity:0;pointer-events:none;transition:opacity .5s}
+#menu.on{opacity:1;pointer-events:auto}
+.mcard{position:relative;width:min(920px,100%);max-height:100%;overflow:auto;background:#fbf8f2;border:2px solid #b8323a;border-radius:20px;padding:26px 20px 22px;text-align:center}
+.mcard h2{font:700 58px 'Gaegu',cursive;color:#b8323a;line-height:1}
+.mcard .sub{font:500 14px 'Noto Sans SC',sans-serif;letter-spacing:6px;color:#2f6b62;margin-top:6px}
+#menuClose{position:absolute;top:10px;right:10px;width:44px;padding:0;font-size:16px}
+.dishes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.dish{opacity:0;transform:translateY(14px) scale(.92);transition:opacity .5s,transform .5s}
+#menu.on .dish{opacity:1;transform:none}
+#menu.on .dish:nth-child(2){transition-delay:.15s}
+#menu.on .dish:nth-child(3){transition-delay:.3s}
+.dish svg{width:100%;max-width:210px;height:auto;margin:0 auto}
+.dish .zh{font:24px 'ZCOOL KuaiLe',sans-serif;color:#7a5440;letter-spacing:2px}
+.dish .en{font:700 20px 'Gaegu',cursive;color:#2f6b62}
+@media (max-width:640px){.mcard h2{font-size:48px}.dishes{grid-template-columns:1fr;gap:4px;margin-top:10px}.dish{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;text-align:left}.dish svg{max-width:120px}.dish .zh{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.dish{transition:none}}
+@media (prefers-reduced-motion:reduce){#music.on{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage" role="button" tabindex="0" aria-label="点一下拉开布幕">
+<svg id="svg" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="cfill" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="e"/><feDisplacementMap in="SourceGraphic" in2="e" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.55 1.12" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+    <filter id="cline" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="2" result="e"/><feDisplacementMap in="SourceGraphic" in2="e" scale="3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1 1.38" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .11 0"/></filter>
+  </defs>
+  <rect id="bg" fill="#fbf8f2"/>
+  <rect id="grain" filter="url(#paper)"/>
+  <g id="sparks"></g>
+  <g id="orn"></g>
+  <g id="text"></g>
+  <g id="chars"></g>
+  <g id="bottom" filter="url(#wob)"></g>
+  <g id="curtain" fill="none" stroke="#b8323a" stroke-linecap="round"></g>
+  <g id="valance" fill="none" stroke="#e0ac2e" stroke-linecap="round"></g>
+  <g id="bows"></g>
+  <g id="hint"></g>
+</svg>
+</div>
+<button class="ui" id="music" aria-label="音乐开关">♪</button>
+<button class="ui" id="replay">再看一次</button>
+<button class="ui" id="menuBtn">菜单 Menu</button>
+<div id="menu" role="dialog" aria-modal="true" aria-label="菜单"><div class="mcard"><button class="ui" id="menuClose" aria-label="关闭菜单">✕</button><h2>Menu</h2><p class="sub">当晚的菜单</p><ul class="dishes" id="dishes"></ul></div></div>
+
+<script>
+{
+/* ======================= 内容：改这里 ======================= */
+const CONFIG = {
+  top: 'SAVE THE DATE',
+  title1: 'Merry', title2: 'Christmas',
+  zh: '圣诞派对 · 一起来过节吧',
+  date: '2026.12.19 · SAT',
+  info: '时间 4:00 PM',
+  dressLabel: 'DRESS CODE',
+  dress: ['#c23b3f', '#7a5440', '#ffffff', '#2f6b62'],   // 红 棕 白 青
+  menu: [
+    { zh: '芒果大虾沙拉', en: 'mango shrimp salad', pic: 'salad' },
+    { zh: '柠香烤鸡腿', en: 'lemon roasted chicken', pic: 'chicken' },
+    { zh: '芝士鸡肉土豆挞', en: 'cheesy chicken potato tart', pic: 'tart' }
+  ]
+};
+
+/* ======================= 音乐：改这里 =======================
+   把 mp3 和这个 index.html 放在 GitHub 同一个文件夹，
+   文件名有空格的话用 %20 代替，例如 'Last%20Christmas.mp3'
+   留空 '' = 用内置八音盒《Jingle Bells》                          */
+const MUSIC_URL = '';
+const MUSIC_VOLUME = 0.8;
+/* ============================================================ */
+
+const $ = s => document.querySelector(s), svg = $('#svg');
+const esc = v => String(v).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
+const INK = '#4a3226', GOLD = '#e0ac2e', BURG = '#b8323a', NAVY = '#2f6b62', PINK = '#ffffff', PINE = '#2f6b62', RED = '#c23b3f', SKIN = '#f6d4b4', BROWN = '#7a5440', TEAL = '#2f6b62', YEL = '#f2c14e';
+let seed = 5; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, J = a => (R() - .5) * 2 * a;
+
+/* ---------- 蜡笔简笔画 ---------- */
+const OL = '#5a3a2c';
+// 颜色块（蜡笔质感）+ 错位外框
+const F = (d, c, extra = '') => `<path d="${d}" fill="${c}" filter="url(#cfill)" ${extra}/>`;
+const O = (d, w = 3.2, c = OL) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#cline)" transform="translate(2.5 -2)"/>`;
+const S = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#cline)"/>`;
+const dotsIn = (pts, c, r = 3.2) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" filter="url(#cfill)"/>`).join('');
+function heart(x, y, s, c) { return F(`M${x} ${y + s} C${x - s * 1.6} ${y - s * .1} ${x - s * .8} ${y - s * 1.4} ${x} ${y - s * .5} C${x + s * .8} ${y - s * 1.4} ${x + s * 1.6} ${y - s * .1} ${x} ${y + s}Z`, c); }
+function star5(x, y, r, c) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .46 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); } return F(d + 'Z', c) + O(d + 'Z', 2.4); }
+function trunk(y) { return S(`M-14 ${y} L12 ${y - 3} M-12 ${y - 8} L14 ${y - 10} M-8 ${y - 15} L9 ${y - 17}`, BROWN, 6); }
+function spiralTree(h, w, c) {
+  let d = ''; const n = 160, turns = 8;
+  for (let i = 0; i <= n; i++) { const t = i / n, a = t * turns * 6.283, hw = (1 - t) * w + 4, y = -22 - t * h + Math.sin(a) * hw * .18; d += (i ? 'L' : 'M') + (Math.cos(a) * hw).toFixed(1) + ' ' + y.toFixed(1); }
+  return trunk(0) + S(d, c, 5) + dotsIn([[-20, -40], [14, -62], [-8, -88], [18, -34], [4, -112], [-24, -60]], YEL, 3.4) + star5(0, -h - 34, 12, YEL);
+}
+function brushTree(h, w, c) {
+  let s = trunk(0);
+  for (let k = 0; k < 9; k++) { const t = k / 8, y = -26 - (1 - t) * h, hw = 8 + t * w; s += S(`M${(-hw).toFixed(1)} ${(y + 5).toFixed(1)} Q0 ${(y - 10).toFixed(1)} ${hw.toFixed(1)} ${(y + 3).toFixed(1)}`, c, 9 - t * 2); }
+  return s + dotsIn([[-18, -46], [20, -58], [-6, -80], [12, -100], [-26, -36], [6, -40]], '#e46a5e', 3.6) + heart(0, -h - 36, 10, '#c23b3f');
+}
+function bells() {
+  const bell = dx => { const d = `M${dx - 26} -2 Q${dx - 24} -10 ${dx - 18} -14 Q${dx - 20} -52 ${dx} -56 Q${dx + 20} -52 ${dx + 18} -14 Q${dx + 24} -10 ${dx + 26} -2Z`; return F(d, YEL) + O(d) + F(`M${dx - 6} -2 a6 6 0 1 0 12 0Z`, BROWN) + O(`M${dx - 6} -2 a6 6 0 1 0 12 0`, 2.4) + S(`M${dx - 10} -42 Q${dx - 12} -28 ${dx - 12} -18`, '#fff', 3); };
+  const bow = `M0 -64 C-18 -82 -30 -62 -4 -60 M0 -64 C18 -82 30 -62 4 -60 M-3 -60 L-12 -44 M3 -60 L12 -44`;
+  return `<g transform="rotate(-10 -18 -30)">${bell(-20)}</g><g transform="rotate(10 18 -30)">${bell(20)}</g>` + S(bow, '#c23b3f', 6) + F('M-5 -64 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0Z', '#c23b3f') + F('M-34 -66 q-14 -12 -2 -20 q8 8 2 20Z', TEAL) + F('M34 -66 q14 -12 2 -20 q-8 8 -2 20Z', TEAL);
+}
+function santa() {
+  const face = 'M-26 -64 Q-28 -40 -10 -36 L10 -36 Q28 -40 26 -64Z';
+  let beard = 'M-40 -60'; for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI, x = Math.cos(a) * 40, y = -52 - Math.sin(a) * 46; beard += ` Q${(Math.cos(a - .2) * 50).toFixed(1)} ${(-52 - Math.sin(a - .2) * 56).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; }
+  const hat = 'M-34 -70 Q-30 -116 6 -122 Q30 -122 40 -96 L34 -72Z', trim = 'M-38 -72 Q0 -84 40 -72 Q42 -62 36 -60 Q0 -70 -36 -60 Q-42 -64 -38 -72Z';
+  return F(beard + 'Z', '#ffffff') + O(beard + 'Z') + F(face, SKIN) + F(hat, '#c23b3f') + O(hat) + F(trim, '#ffffff') + O(trim) + F('M36 -102 a10 10 0 1 0 0.1 0Z', '#ffffff') + O('M36 -102 a10 10 0 1 0 0.1 0Z', 2.6) +
+    `<circle cx="-10" cy="-54" r="3.4" fill="${OL}"/><circle cx="10" cy="-54" r="3.4" fill="${OL}"/>` + F('M-7 -44 a7 6 0 1 0 14 0 a7 6 0 1 0 -14 0Z', '#f19a8e') + O('M-24 -36 Q-12 -46 0 -38 Q12 -46 24 -36', 2.8) + `<ellipse cx="-18" cy="-46" rx="5" ry="3" fill="#f5a3a3" opacity=".7"/><ellipse cx="18" cy="-46" rx="5" ry="3" fill="#f5a3a3" opacity=".7"/>`;
+}
+function stocking() {
+  const body = 'M-14 -96 L14 -96 L16 -40 Q18 -26 34 -22 Q48 -18 46 -6 Q42 6 24 4 L-6 2 Q-26 0 -22 -24 Z';
+  const cuff = 'M-22 -96 Q-24 -110 -12 -112 Q-4 -118 4 -112 Q14 -118 20 -110 Q28 -104 22 -94 Q12 -88 0 -92 Q-14 -88 -22 -96Z';
+  return F(body, '#c23b3f') + O(body) + S('M24 -14 Q32 -12 34 0 M-14 -18 Q-6 -10 -8 0', '#fff', 2.4) + `<path d="M24 -14 Q32 -12 34 0 M-14 -18 Q-6 -10 -8 0" fill="none" stroke="${OL}" stroke-width="1.6" stroke-dasharray="4 4"/>` + F(cuff, '#ffffff') + O(cuff) + star5(2, -58, 9, YEL);
+}
+function ginger() {
+  const b = 'M0 -112 Q18 -112 18 -94 Q18 -84 12 -80 L40 -74 Q50 -64 40 -58 L16 -60 L22 -22 Q34 -4 22 0 Q12 2 6 -14 L0 -28 L-6 -14 Q-12 2 -22 0 Q-34 -4 -22 -22 L-16 -60 L-40 -58 Q-50 -64 -40 -74 L-12 -80 Q-18 -84 -18 -94 Q-18 -112 0 -112Z';
+  return F(b, '#b8733f') + O(b) + `<circle cx="-6" cy="-96" r="2.8" fill="${OL}"/><circle cx="6" cy="-96" r="2.8" fill="${OL}"/>` + O('M-6 -88 Q0 -83 6 -88', 2.4) + S('M-12 -76 C-20 -84 -20 -66 -4 -72 M12 -76 C20 -84 20 -66 4 -72', '#c23b3f', 5) + dotsIn([[0, -58], [0, -44]], '#ffffff', 4) + S('M-34 -66 l6 0 M28 -66 l6 0 M-20 -12 l6 3 M14 -9 l6 -3', '#ffffff', 2.6);
+}
+function wreath() {
+  let ring = ''; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, x = Math.cos(a) * 48, y = -64 + Math.sin(a) * 48; ring += F(`M${(x - 14).toFixed(1)} ${y.toFixed(1)} a14 13 0 1 0 28 0 a14 13 0 1 0 -28 0Z`, i % 2 ? TEAL : '#4f8f7f'); }
+  let ol = 'M48 -64'; for (let i = 1; i <= 24; i++) { const a = i / 24 * 6.283, r = i % 2 ? 66 : 60; ol += ` Q${(Math.cos(a - .13) * 70).toFixed(1)} ${(-64 + Math.sin(a - .13) * 70).toFixed(1)} ${(Math.cos(a) * r).toFixed(1)} ${(-64 + Math.sin(a) * r).toFixed(1)}`; }
+  const bow = 'M0 -112 C-26 -134 -40 -104 -6 -106 M0 -112 C26 -134 40 -104 6 -106 M-4 -106 L-18 -80 M4 -106 L18 -80';
+  return ring + O(ol, 2.6) + dotsIn([[-40, -40], [44, -50], [-30, -100], [20, -18], [-50, -70], [36, -96]], '#c23b3f', 4.5) + dotsIn([[-18, -16], [48, -78], [-46, -92]], YEL, 3.5) + S(bow, '#c23b3f', 7) + F('M-7 -110 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z', '#c23b3f');
+}
+const GROUPS = {
+  deco: () => `<g transform="translate(-30 0)">${spiralTree(120, 50, '#c23b3f')}</g><g transform="translate(58 -6) scale(.8)">${bells()}</g>`,
+  table: () => `<g transform="translate(-38 0) scale(.95)">${santa()}</g><g transform="translate(48 0) scale(.9)">${stocking()}</g>`,
+  choir: () => `<g transform="translate(-30 0)">${brushTree(120, 56, TEAL)}</g><g transform="translate(58 0) scale(.85)">${ginger()}</g>`,
+  gifts: () => `<g transform="translate(0 0)">${wreath()}</g>`
+};
+
+/* ---------- 菜单简笔画 ---------- */
+function salad() {
+  const bowl = 'M-62 -6 Q-58 42 0 46 Q58 42 62 -6Z', sh = 'M-16 -16 a13 13 0 1 1 20 -14', sh2 = 'M22 -14 a12 12 0 1 0 -18 -12';
+  return F('M-54 -8 q-10 -30 14 -34 q10 18 -14 34Z', '#4f8f7f') + F('M-30 -10 q-4 -34 22 -32 q2 20 -22 32Z', TEAL) + F('M20 -8 q6 -32 30 -24 q-4 22 -30 24Z', '#4f8f7f') +
+    ['M-28 -26 h15 v15 h-15Z', 'M30 -30 h13 v13 h-13Z', 'M-46 -20 h12 v12 h-12Z'].map(d => F(d, YEL) + O(d, 2.2)).join('') +
+    S(sh, '#f19a8e', 10) + O(sh, 2.2) + S(sh2, '#f19a8e', 9) + O(sh2, 2.2) +
+    F(bowl, '#ffffff') + O(bowl) + S('M-58 8 Q0 20 58 8', TEAL, 4) + dotsIn([[-34, 26], [0, 32], [34, 26]], '#c23b3f', 3.2);
+}
+function chicken() {
+  const plate = 'M-68 22 a68 20 0 1 0 136 0 a68 20 0 1 0 -136 0Z', meat = 'M-42 10 Q-56 -26 -22 -36 Q8 -44 18 -18 Q22 0 4 8 Q-20 18 -42 10Z', knob = 'M34 -46 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0Z M42 -38 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0Z', lem = 'M30 14 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0Z';
+  return F(plate, '#ffffff') + O(plate) + S('M-62 30 Q-50 18 -36 24', TEAL, 3) + dotsIn([[-56, 22], [-46, 18], [-40, 26]], TEAL, 3) +
+    S('M10 -18 L42 -40', '#ffffff', 10) + O('M10 -18 L42 -40', 2.4) + F(knob, '#ffffff') + O(knob, 2.2) +
+    F(meat, '#c9783f') + O(meat) + S('M-34 -10 l14 -8 M-30 4 l18 -10 M-14 -20 l12 -6', BROWN, 3) +
+    F(lem, YEL) + O(lem, 2.4) + S('M46 2 L46 26 M34 14 L58 14 M38 6 L54 22 M54 6 L38 22', '#ffffff', 2);
+}
+function tart() {
+  const shell = 'M-56 -8 L56 -8 L46 30 L-46 30Z', top = 'M-58 -10 a58 13 0 1 0 116 0 a58 13 0 1 0 -116 0Z';
+  return F(shell, '#d99a4e') + O(shell) + S('M-40 0 L-36 26 M-20 0 L-18 28 M0 0 L0 28 M20 0 L18 28 M40 0 L36 26', BROWN, 2.2) +
+    F(top, YEL) + O(top, 2.6) + F('M-34 -4 q3 16 8 0Z M10 -2 q3 14 7 0Z', YEL) +
+    ['M-36 -16 h10 v8 h-10Z', 'M4 -18 h11 v9 h-11Z', 'M24 -12 h10 v8 h-10Z'].map(d => F(d, '#f3d27a') + O(d, 1.8)).join('') +
+    dotsIn([[-14, -12], [36, -16], [-46, -10]], '#c9783f', 4) + dotsIn([[-22, -18], [18, -8], [44, -8]], TEAL, 2.4) +
+    S('M-20 -34 q-8 -10 0 -18 q8 -8 0 -16 M6 -34 q-8 -10 0 -18 q8 -8 0 -16', '#c9a88a', 2.6);
+}
+const DISH = { salad, chicken, tart };
+$('#dishes').innerHTML = CONFIG.menu.map(d => `<li class="dish"><svg viewBox="-80 -70 160 130" aria-hidden="true">${DISH[d.pic] ? DISH[d.pic]() : ''}</svg><div><div class="zh">${esc(d.zh)}</div><div class="en">${esc(d.en)}</div></div></li>`).join('');
+const menuEl = $('#menu'), closeMenu = () => menuEl.classList.remove('on');
+$('#menuBtn').onclick = e => { e.stopPropagation(); menuEl.classList.add('on'); $('#menuClose').focus(); };
+menuEl.onclick = e => { if (e.target === menuEl || e.target.closest('#menuClose')) closeMenu(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ---------- 布局（横屏 / 竖屏） ---------- */
+let L;
+const LAYOUTS = {
+  wide: { w: 1600, h: 900, edge: 270, tieY: 560, orn: [800, 0], txt: { top: 360, t1: 452, t2: null, zh: 540, date: 600, info: 648, dress: 700, size: 96 }, sc: 1.32,
+    groups: [['deco', 320, 470], ['table', 420, 800], ['choir', 1280, 470], ['gifts', 1190, 800]], bottomY: 860 },
+  tall: { w: 900, h: 1600, edge: 140, tieY: 760, orn: [450, 0], txt: { top: 330, t1: 425, t2: 525, zh: 600, date: 660, info: 705, dress: 755, size: 112 }, sc: 1.45,
+    groups: [['deco', 255, 1010], ['choir', 650, 1010], ['table', 255, 1340], ['gifts', 650, 1340]], bottomY: 1500 }
+};
+const bows = [], charEls = [], ornEls = [];
+function build() {
+  L = innerWidth / innerHeight < .95 ? LAYOUTS.tall : LAYOUTS.wide;
+  const { w, h } = L; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (const id of ['bg', 'grain']) { $('#' + id).setAttribute('width', w); $('#' + id).setAttribute('height', h); }
+  // 圣诞球
+  const [ox] = L.orn; const balls = [[-70, 120, 26, '#e46a5e'], [-30, 200, 40, YEL], [24, 130, 30, '#5fa39a'], [64, 220, 24, '#ffffff'], [-6, 290, 34, '#e46a5e'], [-90, 250, 18, YEL], [96, 160, 16, '#5fa39a']];
+  $('#orn').innerHTML = balls.map(([dx, len, r, c], i) => {
+    let g = `<line x1="0" y1="0" x2="0" y2="${len - r - 6}" stroke="${GOLD}" stroke-width="1.6"/><rect x="-6" y="${len - r - 8}" width="12" height="8" fill="${GOLD}" stroke="${INK}" stroke-width="1.4"/><circle cx="0" cy="${len}" r="${r}" fill="${c}" stroke="${BROWN}" stroke-width="2"/>`;
+    for (let k = 1; k < 4; k++) g += `<ellipse cx="0" cy="${len}" rx="${r * k / 4}" ry="${r}" fill="none" stroke="${BROWN}" stroke-width="1.1" opacity=".55"/><line x1="${-Math.sqrt(1 - (k / 4 - .5) ** 2 * 4 * .7) * r}" y1="${len - r + k * r / 2}" x2="${Math.sqrt(1 - (k / 4 - .5) ** 2 * 4 * .7) * r}" y2="${len - r + k * r / 2}" stroke="${BROWN}" stroke-width="1.1" opacity=".55"/>`;
+    return `<g class="ob" data-i="${i}" data-x="${ox + dx}">${g}</g>`;
+  }).join('') + `<g class="ob" data-i="7" data-x="${ox + 120}"><path d="M0 250 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2z" fill="#f3d27a" stroke="${BURG}" stroke-width="1.8"/></g><g class="ob" data-i="8" data-x="${ox - 130}"><path d="M0 170 l0 30 M-15 185 l30 0 M-10 175 l20 20 M10 175 l-20 20" stroke="${GOLD}" stroke-width="2"/></g>`;
+  ornEls.length = 0; ornEls.push(...document.querySelectorAll('.ob'));
+  // 文字
+  const T = L.txt, cx = w / 2;
+  $('#text').innerHTML = `<g class="tl" data-k="0"><text x="${cx}" y="${T.top}" text-anchor="middle" font-family="Noto Sans SC" font-weight="500" font-size="22" letter-spacing="5" fill="${TEAL}">${esc(CONFIG.top)}</text></g>` +
+    (T.t2 ? `<g class="tl" data-k="1"><text x="${cx}" y="${T.t1}" text-anchor="middle" font-family="Gaegu" font-weight="700" font-size="${T.size}" fill="${BURG}">${esc(CONFIG.title1)}</text></g><g class="tl" data-k="2"><text x="${cx}" y="${T.t2}" text-anchor="middle" font-family="Gaegu" font-weight="700" font-size="${T.size}" fill="${BURG}">${esc(CONFIG.title2)}</text></g>`
+      : `<g class="tl" data-k="1"><text x="${cx}" y="${T.t1}" text-anchor="middle" font-family="Gaegu" font-weight="700" font-size="${T.size}" fill="${BURG}">${esc(CONFIG.title1 + ' ' + CONFIG.title2)}</text></g>`) +
+    `<g class="tl" data-k="3"><text x="${cx}" y="${T.zh}" text-anchor="middle" font-family="ZCOOL KuaiLe" font-size="34" fill="${BROWN}" letter-spacing="3">${esc(CONFIG.zh)}</text></g>` +
+    `<g class="tl" data-k="4"><text x="${cx}" y="${T.date}" text-anchor="middle" font-family="Noto Sans SC" font-weight="500" font-size="26" letter-spacing="4" fill="${TEAL}">${esc(CONFIG.date)}</text></g>` +
+    `<g class="tl" data-k="5"><text x="${cx}" y="${T.info}" text-anchor="middle" font-family="Noto Sans SC" font-weight="500" font-size="20" letter-spacing="2" fill="${BROWN}">${esc(CONFIG.info)}</text></g>` +
+    `<g class="tl" data-k="6"><text x="${cx}" y="${T.dress}" text-anchor="middle" font-family="Noto Sans SC" font-weight="500" font-size="18" letter-spacing="5" fill="${TEAL}">${esc(CONFIG.dressLabel)}</text>${CONFIG.dress.map((c, i) => { const x = cx + (i - (CONFIG.dress.length - 1) / 2) * 52, y = T.dress + 34, d = `M${x - 15} ${y} a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0Z`; return F(d, c) + O(d, 2.4); }).join('')}</g>`;
+  // 人物
+  $('#chars').innerHTML = L.groups.map(([k, x, y], i) => `<g class="cg" data-x="${x}" data-y="${y}" data-i="${i}">${GROUPS[k]()}</g>`).join('');
+  charEls.length = 0; charEls.push(...document.querySelectorAll('.cg'));
+  // 底部小物
+  let bt = ''; const n = Math.round(w / 120);
+  for (let i = 0; i < n; i++) { const x = 60 + i * (w - 120) / (n - 1), y = L.bottomY + J(6); bt += i % 3 === 0 ? `<g transform="translate(${x} ${y})"><rect x="-4" y="-22" width="8" height="22" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path class="fl" d="M0 -22 q-4 -8 0 -12 q4 4 0 12" fill="#f3b24a"/></g>` : i % 3 === 1 ? `<g transform="translate(${x} ${y})"><path d="M-10 0 q-4 -14 10 -10 q14 -4 10 10z M-6 -6 l-8 -6 M6 -6 l8 -6" fill="${PINE}" stroke="${INK}" stroke-width="1.6"/><circle cx="-3" cy="-10" r="3" fill="${RED}" stroke="${INK}" stroke-width="1.2"/><circle cx="4" cy="-11" r="3" fill="${RED}" stroke="${INK}" stroke-width="1.2"/></g>` : `<g transform="translate(${x} ${y})"><rect x="-10" y="-18" width="20" height="18" fill="${[PINK, '#f3d27a', NAVY][i % 3]}" stroke="${INK}" stroke-width="1.6"/><path d="M0 -18 q-6 -7 -8 -1 q3 3 8 1 q6 -7 8 -1 q-3 3 -8 1" fill="${BURG}"/></g>`; }
+  $('#bottom').innerHTML = bt;
+  // 帷幔 + 蝴蝶结
+  let v = ''; const sw = w / 7;
+  for (let k = 0; k < 7; k++) { const x0 = k * sw; for (let j = 0; j < 4; j++) v += `<path d="M${x0} ${18 + j * 9} Q${x0 + sw / 2} ${86 + j * 12} ${x0 + sw} ${18 + j * 9}" stroke-width="${2.4 - j * .3}"/>`; }
+  v += `<path d="M0 10 L${w} 10" stroke-width="3"/>`;
+  $('#valance').innerHTML = v;
+  bows.length = 0; let bw = '';
+  const bowPos = [...Array.from({ length: 8 }, (_, k) => [k * sw, 22, .9, 'v']), [L.edge * .8, L.tieY, 1.15, 'tL'], [w - L.edge * .8, L.tieY, 1.15, 'tR']];
+  bowPos.forEach(([x, y, s, kind], i) => { bw += `<g class="bw" data-i="${i}"><path d="M0 0 C-22 -18 -30 2 -4 4 M0 0 C22 -18 30 2 4 4 M-3 3 L-14 34 M3 3 L14 34" fill="none" stroke="${TEAL}" stroke-width="5" stroke-linecap="round"/><circle r="5" fill="${TEAL}"/></g>`; bows.push({ x, y, s, kind }); });
+  $('#bows').innerHTML = bw;
+  $('#hint').innerHTML = `<text x="${w / 2}" y="${h * .5}" text-anchor="middle" font-family="Gaegu" font-weight="700" font-size="${L === LAYOUTS.tall ? 56 : 50}" fill="${BURG}">✦ tap to open ✦</text><text x="${w / 2}" y="${h * .5 + 46}" text-anchor="middle" font-family="Noto Sans SC" font-weight="500" font-size="20" letter-spacing="6" fill="${BURG}" opacity=".8">点一下拉开布幕</text>`;
+  // 闪光
+  $('#sparks').innerHTML = Array.from({ length: 22 }, () => `<path class="sp" data-x="${(R() * w).toFixed(0)}" data-y="${(140 + R() * (h - 260)).toFixed(0)}" data-p="${(R() * 7).toFixed(2)}" d="${R() < .6 ? 'M0 -8 L0 8 M-8 0 L8 0' : 'M0 7 C-11 0 -6 -9 0 -3 C6 -9 11 0 0 7'}" fill="none" stroke="${R() < .5 ? TEAL : '#c23b3f'}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
+}
+build();
+let lastMode = L; addEventListener('resize', () => { const m = innerWidth / innerHeight < .95 ? LAYOUTS.tall : LAYOUTS.wide; if (m !== lastMode) { lastMode = m; build(); } });
+
+/* ---------- 布幕 ---------- */
+function curtainPaths(o, t) {
+  const { w, h, edge, tieY } = L, half = w / 2, N = L === LAYOUTS.tall ? 16 : 22; let s = '';
+  for (const side of [-1, 1]) {
+    for (let i = 0; i <= N; i++) {
+      const f = i / N, ex = side < 0 ? 0 : w, dir = -side;
+      const xt = ex + dir * f * half * (1 - o * .62), xm = ex + dir * f * (half * (1 - o) + edge * .55 * o), xb = ex + dir * f * (half * (1 - o) + edge * 1.05 * o);
+      const wv = Math.sin(f * 9 + t * .8 + side) * 6 * (1 - o * .5), y0 = 40, ym = o > .01 ? tieY : h * .62, yb = h + 10;
+      s += `<path d="M${xt.toFixed(1)} ${y0} C${(xt + wv).toFixed(1)} ${(y0 + (ym - y0) * .45).toFixed(1)} ${(xm - wv).toFixed(1)} ${(ym - (ym - y0) * .3).toFixed(1)} ${xm.toFixed(1)} ${ym} C${(xm + wv * .6).toFixed(1)} ${(ym + (yb - ym) * .35).toFixed(1)} ${(xb - wv).toFixed(1)} ${(yb - (yb - ym) * .4).toFixed(1)} ${xb.toFixed(1)} ${yb}" stroke-width="${(i % 4 === 0 ? 3.2 : 2).toFixed(1)}" opacity="${i % 4 === 0 ? 1 : .8}"/>`;
+    }
+  }
+  return s;
+}
+const curtainEl = $('#curtain');
+
+/* ---------- 时间轴 ---------- */
+const cl = (v, a, b) => Math.max(a, Math.min(b, v)), io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eo = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
+let openAt = null;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const t = now / 1000, a = openAt === null ? -1 : t - openAt;
+  const o = a < 0 ? 0 : io(cl(a / 2.4, 0, 1));
+  curtainEl.innerHTML = curtainPaths(o, t);
+  // 提示
+  $('#hint').setAttribute('opacity', a < 0 ? .65 + .35 * Math.sin(t * 2.4) : Math.max(0, 1 - a * 3));
+  // 蝴蝶结
+  bows.forEach((b, i) => {
+    let x = b.x, y = b.y, s = b.s, show = 1;
+    if (b.kind !== 'v') { x = b.kind === 'tL' ? L.edge * (.25 + .55 * o) : L.w - L.edge * (.25 + .55 * o); show = a < 0 ? 0 : back(cl((a - 1.8) / .6, 0, 1)); }
+    const rot = Math.sin(t * 1.6 + i) * 6;
+    document.querySelectorAll('.bw')[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(s * show).toFixed(3)})`);
+  });
+  // 圣诞球
+  ornEls.forEach((g, i) => {
+    const k = a < 0 ? 0 : cl((a - 1.2 - i * .08) / .9, 0, 1), drop = a < 0 ? -420 : (1 - back(k)) * -420;
+    g.setAttribute('transform', `translate(${g.dataset.x} ${drop.toFixed(1)}) rotate(${(Math.sin(t * 1.3 + i) * 3).toFixed(2)})`);
+  });
+  // 文字
+  document.querySelectorAll('.tl').forEach(g => { const k = a < 0 ? 0 : eo(cl((a - 2.0 - (+g.dataset.k) * .3) / .8, 0, 1)); g.setAttribute('opacity', k); g.setAttribute('transform', `translate(0 ${((1 - k) * 18).toFixed(1)})`); });
+  // 人物
+  charEls.forEach((g, i) => {
+    const k = a < 0 ? 0 : cl((a - 2.4 - i * .35) / .6, 0, 1), s = k > 0 ? back(k) * L.sc : 0, bob = Math.max(0, Math.sin(t * 2.6 + i * 1.7)) ** 3 * 4;
+    g.setAttribute('transform', `translate(${g.dataset.x} ${(+g.dataset.y - bob).toFixed(1)}) scale(${Math.max(0, s).toFixed(3)})`);
+  });
+  document.querySelectorAll('.nt').forEach((n, i) => n.setAttribute('transform', `translate(0 ${(-((t * 14 + i * 20) % 40)).toFixed(1)})`));
+  document.querySelectorAll('.fl').forEach((f, i) => f.setAttribute('transform', `scale(${(1 + Math.sin(t * 9 + i) * .12).toFixed(3)} 1)`));
+  document.querySelectorAll('.sp').forEach(p => { const v = Math.max(0, Math.sin(t * 1.8 + +p.dataset.p)) ** 2 * (a < 0 ? 0 : cl((a - 2.2) / 1, 0, 1)); p.setAttribute('transform', `translate(${p.dataset.x} ${p.dataset.y}) scale(${(v * 1.3).toFixed(3)})`); });
+  if (a > 6) { $('#replay').classList.add('on'); $('#menuBtn').classList.add('on'); }
+}
+requestAnimationFrame(frame);
+function open() { if (openAt !== null) return; openAt = performance.now() / 1000; kick(); chime(); $('#stage').setAttribute('aria-label', '布幕已拉开'); }
+$('#stage').addEventListener('click', open);
+$('#stage').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+$('#replay').onclick = e => { e.stopPropagation(); openAt = null; $('#replay').classList.remove('on'); $('#menuBtn').classList.remove('on'); closeMenu(); };
+
+/* ======================= 音乐播放（一般不用改） ======================= */
+let AC, bus, audioEl, musicOn = false, userStopped = false, synthWired = false, synthBegun = false;
+const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+// Jingle Bells（传统民谣，无版权）[midi, 拍]
+const MEL = [[76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, .5], [76, 4], [77, 1], [77, 1], [77, 1.5], [77, .5], [77, 1], [76, 1], [76, 1], [76, .5], [76, .5], [76, 1], [74, 1], [74, 1], [76, 1], [74, 2], [79, 2], [76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, .5], [76, 4], [77, 1], [77, 1], [77, 1.5], [77, .5], [77, 1], [76, 1], [76, 1], [76, .5], [76, .5], [79, 1], [79, 1], [77, 1], [74, 1], [72, 4]];
+const BASS = [48, 48, 48, 48, 53, 48, 50, 55, 48, 48, 48, 48, 53, 48, 55, 48], BEAT = .3;
+function bell(f, t, v, d) {
+  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain();
+  o.frequency.value = f; o2.frequency.value = f * 2.76; g2.gain.value = .15;
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(bus); o.start(t); o2.start(t); o.stop(t + d + .05); o2.stop(t + d + .05);
+}
+let nt = 0, mi = 0, cb = 0;
+function sched() {
+  while (nt < AC.currentTime + .6) {
+    const [m, d] = MEL[mi];
+    bell(mf(m + 12), nt, .12, Math.max(.9, d * BEAT * 1.8));
+    for (let b = Math.ceil(cb / 2) * 2; b < cb + d; b += 2) { const bt = nt + (b - cb) * BEAT, r = BASS[Math.floor(b / 4) % 16]; bell(mf(r), bt, .08, 1.2); bell(mf(r + 7), bt + BEAT, .035, .8); }
+    nt += d * BEAT; cb += d; mi++;
+    if (mi >= MEL.length) { mi = 0; cb = 0; nt += BEAT * 2; }
+  }
+}
+function ensureAC() { if (AC) return; try { AC = new (window.AudioContext || window.webkitAudioContext)(); bus = AC.createGain(); bus.gain.value = MUSIC_URL ? .7 : MUSIC_VOLUME; bus.connect(AC.destination); } catch (e) { } }
+function startMusic() {
+  try {
+    if (MUSIC_URL) {
+      if (!audioEl) { audioEl = new Audio(MUSIC_URL); audioEl.loop = true; audioEl.volume = MUSIC_VOLUME; audioEl.preload = 'auto'; }
+      if (!musicOn) audioEl.play().then(() => { musicOn = true; $('#music').classList.add('on'); }).catch(() => { });
+    } else {
+      ensureAC(); if (!AC) return;
+      if (!synthWired) { synthWired = true; const dl = AC.createDelay(), fb = AC.createGain(); dl.delayTime.value = .27; fb.gain.value = .28; bus.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(AC.destination); }
+      const begin = () => { if (synthBegun || AC.state !== 'running') return; synthBegun = true; nt = AC.currentTime + .3; setInterval(sched, 150); musicOn = true; $('#music').classList.add('on'); };
+      if (AC.state === 'running') begin(); else AC.resume().then(begin).catch(() => { });
+      return;
+    }
+    ensureAC(); if (AC) AC.resume();
+  } catch (e) { }
+}
+const kick = () => { if (!userStopped) startMusic(); };
+startMusic();
+['pointerdown', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, kick, { passive: true }));
+function chime() { if (!AC || !musicOn) return; const t = AC.currentTime; [2093, 2637, 3136].forEach((f, i) => bell(f, t + i * .06, .06, 1.5)); }
+$('#music').addEventListener('pointerdown', e => e.stopPropagation());
+$('#music').onclick = e => {
+  e.stopPropagation();
+  if (musicOn) { userStopped = true; musicOn = false; $('#music').classList.remove('on'); if (audioEl) audioEl.pause(); if (bus) bus.gain.value = 0; }
+  else { userStopped = false; if (bus) bus.gain.value = MUSIC_URL ? .7 : MUSIC_VOLUME; if (synthBegun) { musicOn = true; $('#music').classList.add('on'); } else startMusic(); }
+};
+}
+</script>
+</body>
+</html>
